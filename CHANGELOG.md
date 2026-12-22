@@ -1,3 +1,8 @@
+comListe 1.4 - 2026.12.22
+===========================================================
+* [fix] Error 571 with template value ComListePaginationLinks (#1)
+* [refactor] Apply Rector suggestions
+
 comListe 1.3 - 2026.11.22
 ===========================================================
 * [compat] Use adminSimpleMenuBeforeEditV2 behavior, require Dotclear 2.40
