@@ -157,7 +157,7 @@ class FrontendTemplate
     {
         $p = '<?php
 
-        function comListeMakePageLink($pageNumber, $linkText) {
+        if (!function_exists("comListeMakePageLink")) { function comListeMakePageLink($pageNumber, $linkText) {
             if ($pageNumber != App::frontend()->getPageNumber()) { 
                 $args = $_SERVER["URL_REQUEST_PART"]; 
                 $args = preg_replace("#(^|/)page/([0-9]+)$#","",$args); 
@@ -177,12 +177,12 @@ class FrontendTemplate
             } else { 
                 return $linkText."&nbsp;";
             } 
-        }
+        } }
 
         $current = App::frontend()->getPageNumber();
         
         if(empty($params)) {
-            App::frontend()->context()->pagination = App::blog()->getComments(null,true);
+            App::frontend()->context()->pagination = App::blog()->getComments([],true);
         } else {
             App::frontend()->context()->pagination = App::blog()->getComments($params,true); 
             unset($params);
@@ -192,7 +192,7 @@ class FrontendTemplate
             $nb_comments = App::frontend()->context()->pagination->cardinal(); 
         } 
     
-        $nb_per_page = abs((int) App::blog()->settings->get("' . My::id() . '")->getInt("nb_comments_per_page", false));
+        $nb_per_page = max(1, abs((int) App::blog()->settings()->get("' . My::id() . '")->getInt("nb_comments_per_page", false)));
         $nb_pages = ceil($nb_comments/$nb_per_page);
         $nb_max_pages = 10;
         $nb_sequence = 2*3+1;
