@@ -96,7 +96,7 @@ class FrontendTemplate
 
         $lastn = 0;
         if (isset($attr['lastn']) && is_numeric($attr['lastn'])) {
-            $lastn = abs((int) $attr['lastn']) + 0;
+            $lastn = abs((int) $attr['lastn']);
         }
 
         if ($lastn > 0) {
@@ -155,7 +155,7 @@ class FrontendTemplate
      */
     public static function comListePaginationLinks(ArrayObject $attr): string
     {
-        $p = '<?php
+        return '<?php
 
         if (!function_exists("comListeMakePageLink")) { function comListeMakePageLink($pageNumber, $linkText) {
             if ($pageNumber != App::frontend()->getPageNumber()) { 
@@ -235,8 +235,6 @@ class FrontendTemplate
             }
         } 
         ?>';
-
-        return $p;
     }
 
     /**
