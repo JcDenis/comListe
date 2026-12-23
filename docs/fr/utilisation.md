@@ -14,7 +14,7 @@ Les visiteurs y voient les derniers commentaires d'un coup d'œil et peuvent all
 
 ## Activer la page publique
 
-Ouvrez le menu « Blog », puis « Liste de commentaires ».
+Ouvrez le menu « Plugins », puis « Liste de commentaires ».
 Cochez « Activer comListe », puis enregistrez.
 
 Tant que la case est décochée, la page n'existe pas sur le blog.
@@ -45,7 +45,7 @@ Chaque commentaire indique :
 * le texte du commentaire.
 
 En bas, les liens de pagination permettent de passer d'une page à l'autre.
-Avec les modèles fournis, seuls les commentaires sont listés.
+Avec les modèles fournis, les rétroliens sont listés avec les commentaires.
 
 ## Ajouter un lien avec le widget
 
