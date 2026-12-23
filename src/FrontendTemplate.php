@@ -6,8 +6,6 @@ namespace Dotclear\Plugin\comListe;
 
 use ArrayObject;
 use Dotclear\App;
-use Dotclear\Database\MetaRecord;
-use Dotclear\Helper\Html\Html;
 
 /**
  * @brief       comListe frontend template class.
@@ -49,12 +47,8 @@ class FrontendTemplate
      */
     public static function comListeNbCommentsPerPage(ArrayObject $attr): string
     {
-        if (!App::blog()->isDefined()) {
-            return '10';
-        }
-        App::frontend()->context()->__set('nb_comment_per_page', My::settings()->getInt('nb_comments_per_page', false));
-
-        return Html::escapeHTML((string) My::settings()->getInt('nb_comments_per_page', false));
+        return '<?php App::frontend()->context()->nb_comment_per_page = App::blog()->settings()->get("' . My::id() . '")->getInt("nb_comments_per_page", false); ' .
+            'echo App::frontend()->context()->nb_comment_per_page; ?>';
     }
 
     /**
@@ -64,18 +58,9 @@ class FrontendTemplate
      */
     public static function comListeNbComments(ArrayObject$attr): string
     {
-        if (!App::blog()->isDefined()) {
-            return '0';
-        }
-        if (!App::frontend()->context()->exists('pagination')) {
-            App::frontend()->context()->__set('pagination', App::blog()->getComments([], true));
-        }
-        $nb_comments = 0;
-        if (App::frontend()->context()->__get('pagination') instanceof MetaRecord) {
-            $nb_comments = App::frontend()->context()->__get('pagination')->cardinal();
-        }
-
-        return Html::escapeHTML((string) $nb_comments);
+        return '<?php if (!App::frontend()->context()->exists("pagination")) { ' .
+            'App::frontend()->context()->pagination = App::blog()->getComments([], true); ' .
+            '} echo App::frontend()->context()->pagination->cardinal(); ?>';
     }
 
     /**
@@ -118,12 +103,12 @@ class FrontendTemplate
         }
 
         // Sens de tri issu des paramètres du plugin
-        $order = !App::blog()->isDefined() ? 'desc' : My::settings()->getStr('comments_order', false);
+        $order = '(App::blog()->settings()->get("' . My::id() . '")->getStr("comments_order", false) === "asc" ? "asc" : "desc")';
         if (isset($attr['order']) && is_string($attr['order']) && preg_match('/^(desc|asc)$/i', $attr['order'])) {
-            $order = $attr['order'];
+            $order = "'" . $attr['order'] . "'";
         }
 
-        $p .= "\$params['order'] = 'comment_dt " . ($order ?: 'desc') . "';\n";
+        $p .= "\$params['order'] = 'comment_dt ' . " . $order . ";\n";
 
         if (isset($attr['no_content']) && $attr['no_content']) {
             $p .= "\$params['no_content'] = true;\n";
