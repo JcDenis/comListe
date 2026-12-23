@@ -1,3 +1,7 @@
+comListe 1.5 - 2026.12.23
+===========================================================
+* [fix] Total of comments, comments order and number per page no longer frozen by the templates cache
+
 comListe 1.4 - 2026.12.22
 ===========================================================
 * [fix] Error 571 with template value ComListePaginationLinks (#1)
